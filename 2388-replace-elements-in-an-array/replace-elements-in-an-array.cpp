@@ -9,10 +9,10 @@ public:
 
         for(auto &v:operations){
             int a = v[0], b = v[1];
-            if(mp.count(a) && mp[a]!=-1){
+            if(mp.count(a)){
                 nums[mp[a]]=b;
                 mp[b]=mp[a];
-                mp[a]=-1;
+                mp.erase(a);
             }
         }
 
