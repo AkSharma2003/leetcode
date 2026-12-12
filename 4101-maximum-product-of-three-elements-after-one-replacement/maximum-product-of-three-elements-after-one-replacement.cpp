@@ -1,26 +1,25 @@
 class Solution {
 public:
     long long maxProduct(vector<int>& nums) {
-        int first=0;
-        int second=0;
+        int f=0;
+        int s=0;
 
-        for(int i=0;i<nums.size();i++){
-            int n=abs(nums[i]);
-            first=max(first,n);
+        for(int i:nums){
+            int n=abs(i);
+            f=max(f,n);
         }
 
         for(int i=0;i<nums.size();i++){
-            if(abs(nums[i])==first) {
+            if(abs(nums[i])==f){
                 nums[i]=0;
                 break;
             }
         }
-
-        for(int i=0;i<nums.size();i++){
-            int n=abs(nums[i]);
-            second=max(second,n);
+        for(int i:nums){
+            int n=abs(i);
+            s=max(s,n);
         }
 
-        return 1LL*first*second*100000;
+        return 1LL*f*s*100000;
     }
 };
