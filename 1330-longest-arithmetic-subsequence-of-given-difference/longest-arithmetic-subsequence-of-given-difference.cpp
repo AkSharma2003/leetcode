@@ -7,8 +7,7 @@ public:
         int d=difference;
 
         for(int i:arr){
-            if(mp.count(i-d)) mp[i]=mp[i-d]+1;
-            else mp[i]=1;
+            mp[i]=mp[i-d]+1;
             ans=max(ans,mp[i]);
         }
 
